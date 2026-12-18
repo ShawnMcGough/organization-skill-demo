@@ -1,0 +1,25 @@
+name: One policy, four uses
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rehearse:
+    name: Rehearse the Contoso privacy change
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare releases against identical samples
+        shell: bash
+        run: python3 -B enterprise/demo.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Apply the central action to the corrected response
+        uses: $/enterprise
+        with:
+          output: ${{ github.workspace }}/enterprise/examples/corrected.json
