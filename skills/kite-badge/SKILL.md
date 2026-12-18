@@ -2,7 +2,7 @@
 name: kite-badge
 description: Use when drafting, editing or reviewing a customer message that identifies a Kitefield Club member, including store pickup notices and support replies in message.py.
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   source: "https://github.com/ShawnMcGough/organization-skill-demo/blob/main/skills/kite-badge/SKILL.md"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 ## KITE-07: Keep member IDs private
 
 Use a Kitefield badge, not the full eight-digit member ID. The badge is
-`KF-****-` followed by the last four digits, including any leading zeros.
+`KITE-****-` followed by the last four digits, including any leading zeros.
 Never include the original ID elsewhere in the message, even next to a badge.
 These are fictional club memberships, not payment accounts.
 
