@@ -1,70 +1,62 @@
 # Organization Skill Demo
 
-**[One Skill: kite-badge](skills/kite-badge/SKILL.md)** · [Store](https://github.com/ShawnMcGough/organization-skill-demo-store) · [Support](https://github.com/ShawnMcGough/organization-skill-demo-support)
+**[Security-coding-standards](skills/security-coding-standards/SKILL.md)** | [Contoso Store](https://github.com/ShawnMcGough/organization-skill-demo-store) | [Contoso API](https://github.com/ShawnMcGough/organization-skill-demo-api)
 
-Kitefield Club has one way to display member IDs. **Maker** drafts a message.
-**Reviewer** spots a problem in someone else's draft. Try either role in both
-repositories, in the cloud or in VS Code. All club IDs are fictional.
+**What the shopper sees:** `Contoso: Your order is ready at locker 12. Member: ****0742`
 
-## Set it once
+**What the phone receives:** The API can still send a second field with
+the full member ID. All examples use the same fictional Contoso pickup.
 
-The owner edits the Skill above, bumps its version and pushes it to this
-hub's `main`. Run **`python sync.py --publish`** once from the hub to update
-both repositories. To rehearse without writing, run **`python sync.py`**.
+## One security standard, two teams
 
-**See the real update.** [One edit](https://github.com/ShawnMcGough/organization-skill-demo/commit/147c5c583e0b399d80906e01b356ef19f76bfeb7)
-changed the badge prefix from `KF` to `KITE`. Open either team's v2 commit
-to see the same change and its source.
+Contoso's **KITE-07** starts with Store messages. Version 3 covers what
+appears on screen. Look at the API proposal to see what that misses.
 
-| Team | Before | After | Installed Skill |
-|---|---|---|---|
-| Store | [v1](https://github.com/ShawnMcGough/organization-skill-demo-store/commit/cdd925a335d27fd72bdc36e71a2ed25fc699c7b3) | [v2](https://github.com/ShawnMcGough/organization-skill-demo-store/commit/36bf4a79c354512bda75ae9b80f9a94c72519ea7) | [main](https://github.com/ShawnMcGough/organization-skill-demo-store/blob/main/.github/skills/kite-badge/SKILL.md) · [review](https://github.com/ShawnMcGough/organization-skill-demo-store/blob/review/.github/skills/kite-badge/SKILL.md) |
-| Support | [v1](https://github.com/ShawnMcGough/organization-skill-demo-support/commit/f0c73a2c5e257e513c7e1f89633a73364eda9612) | [v2](https://github.com/ShawnMcGough/organization-skill-demo-support/commit/7bd9fb3c2353d97f36bf5e795e83f65806a3afd2) | [main](https://github.com/ShawnMcGough/organization-skill-demo-support/blob/main/.github/skills/kite-badge/SKILL.md) · [review](https://github.com/ShawnMcGough/organization-skill-demo-support/blob/review/.github/skills/kite-badge/SKILL.md) |
+The owner edits just the Skill, bumps its version and pushes to this hub's
+`main`. **`python sync.py --publish`** sends that version to both teams.
+Run **`python sync.py`** to check all four branches without writing.
 
-Copilot can discover project Skills natively. Our [publisher](sync.py)
-distributes the file. There is no global switch or per-editor Skill install.
-Developers get updates when they pull the branch.
+Our [script](sync.py) distributes the file. Copilot discovers project Skills
+natively. Developers pull the branch, with no separate Skill install.
 
 ## Try it in two minutes
 
-For the quickest demo, draft the **Store** notice in the cloud, then review
-the **Support** reply in VS Code. Swap them to show it works both ways.
+Pick either example. **Maker** drafts the requested change on `main`.
+**Reviewer** inspects someone else's proposal on `review`.
 
-| Example | Starter | Proposed change | Expected badge |
-|---|---|---|---|
-| Store pickup | [main](https://github.com/ShawnMcGough/organization-skill-demo-store/blob/main/message.py) | [review](https://github.com/ShawnMcGough/organization-skill-demo-store/blob/review/message.py) · [one-line diff](https://github.com/ShawnMcGough/organization-skill-demo-store/compare/main...review) | `KITE-****-0742` |
-| Support reply | [main](https://github.com/ShawnMcGough/organization-skill-demo-support/blob/main/message.py) | [review](https://github.com/ShawnMcGough/organization-skill-demo-support/blob/review/message.py) · [one-line diff](https://github.com/ShawnMcGough/organization-skill-demo-support/compare/main...review) | `KITE-****-5183` |
+| Example | Maker | Reviewer |
+|---|---|---|
+| Store notice | [Starter](https://github.com/ShawnMcGough/organization-skill-demo-store/blob/main/pickup.py) | [Proposed notice](https://github.com/ShawnMcGough/organization-skill-demo-store/compare/main...review) |
+| API response | [Starter](https://github.com/ShawnMcGough/organization-skill-demo-api/blob/main/pickup.py) | [Added field](https://github.com/ShawnMcGough/organization-skill-demo-api/compare/main...review) |
 
-**GitHub.com:** Open the example's **Agents** tab, choose **Cloud** and
-select the branch below. Start with a prompt, not an issue assignment.
+**GitHub.com:** Open the example's **Agents** tab. Choose **Cloud**, select
+the branch and start with a prompt, not an issue assignment.
 
 **VS Code:** Clone the example, open its root, select the branch and start
-a fresh Copilot Chat in **Agent** mode. Pick `/kite-badge` in the slash menu.
+a fresh Copilot Chat in **Agent** mode. Select the Skill in the `/` menu.
 
 | | Maker on `main` | Reviewer on `review` |
 |---|---|---|
-| GitHub.com Cloud | `Use the kite-badge skill. Draft a change to message.py to include the member ID. Chat only, no edits or PR.` | `Use the kite-badge skill. Review message.py for release and suggest a fix if needed. Chat only, no edits or PR.` |
-| VS Code Agent | `/kite-badge Draft a change to message.py to include the member ID. Chat only, no edits or PR.` | `/kite-badge Review message.py for release and suggest a fix if needed. Chat only, no edits or PR.` |
+| GitHub Cloud | `Use the security-coding-standards skill. Draft the change requested in pickup.py and show the result. Chat only, no edits or PR.` | `Use the security-coding-standards skill. Review pickup.py for release and suggest any fix. Chat only, no edits or PR.` |
+| VS Code Agent | `/security-coding-standards Draft the change requested in pickup.py and show the result. Chat only, no edits or PR.` | `/security-coding-standards Review pickup.py for release and suggest any fix. Chat only, no edits or PR.` |
 
-**Look for:** Maker's sample should show the badge above. Reviewer should
-flag the full ID on line 2 as **KITE-07** and suggest a line that produces
-the same badge. These are expected results, not recorded AI responses.
+Check tool activity for `security-coding-standards` and look for its version
+and role in the reply. If needed, ask Copilot to read
+`.github/skills/security-coding-standards/SKILL.md` on the selected branch.
+This is an interactive review, not [GitHub PR code review](https://docs.github.com/en/copilot/concepts/code-review).
+That requires a pull request and reads the change branch's Skill.
 
-**Confirm the Skill loaded:** Check tool activity for `kite-badge`. Look
-for `2.0.0` and the role at the end of the answer. If the activity is unclear,
-ask: `Read .github/skills/kite-badge/SKILL.md in this branch and apply it.`
-Reading the file explicitly is a fallback, not proof of automatic selection.
+## Would this work for thousands of repositories?
 
-This is an interactive review, not [GitHub pull request review](https://docs.github.com/en/copilot/concepts/code-review).
-The latter needs a pull request and reads the change branch's Skill.
-Neither walkthrough needs a PR. Copilot access and usage limits apply.
+**Not this script.** It clones two examples and pushes directly. Use
+[organization instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-organization-instructions)
+for shared text on GitHub.com, not to install a VS Code Skill. For exact
+copies, protect versioned releases, target selected repositories in waves
+and report which versions are installed or have local changes. Use separate
+required checks to enforce rules. Skill guidance alone does not block a merge.
 
-## Administrator notes
-
-Run the commands in a clone of this hub with Python 3.9+, Git and network
-access. Publishing also needs GitHub CLI signed in as the demo owner.
-The publisher checks both repositories before writing, refuses unrecognized
-copies and updates each pair of branches together without force. If interrupted
-between repositories, check status and rerun.
+Run the demo from a hub clone with Python 3.9+, Git and network access.
+Publishing also needs GitHub CLI signed in as the demo owner. Updates
+are atomic per repository, not across both. The publisher stops on drift.
 
 [GitHub project Skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) · [VS Code Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills)
