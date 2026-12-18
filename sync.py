@@ -20,7 +20,7 @@ TRAILER = "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.c
 
 def git(repo, *args, data=None):
     return subprocess.check_output(
-        ["git", "--no-pager", *args], cwd=repo, input=data
+        ["git", "--no-pager", "--git-dir", str(repo), *args], input=data
     )
 
 
@@ -30,9 +30,12 @@ def text(repo, *args, data=None):
 
 def snapshot(folder, name):
     url = f"https://github.com/{OWNER}/{name}.git"
-    git(folder, "-c", "credential.helper=", "clone", "--quiet", "--bare",
-        "--no-tags", "--template=", url, name)
     repo = folder / name
+    subprocess.run(
+        ["git", "--no-pager", "-c", "credential.helper=", "clone",
+         "--quiet", "--bare", "--no-tags", "--template=", url, str(repo)],
+        check=True,
+    )
     if text(repo, "remote", "get-url", "--push", "origin") != url:
         raise SystemExit(f"{name}: unexpected remote. Stopping.")
     return repo
