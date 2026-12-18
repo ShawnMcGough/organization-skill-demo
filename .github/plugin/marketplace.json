@@ -6,8 +6,8 @@
   "plugins": [
     {
       "name": "contoso-security",
-      "version": "3.0.0",
-      "description": "Apply Contoso member privacy when drafting or reviewing pickup messages.",
+      "version": "4.0.0",
+      "description": "Apply Contoso member privacy when drafting or reviewing pickup messages and API responses.",
       "source": "./plugins/contoso-security"
     }
   ]
