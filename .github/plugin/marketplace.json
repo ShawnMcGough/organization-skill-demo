@@ -1,0 +1,14 @@
+{
+  "name": "contoso-standards",
+  "owner": {
+    "name": "Contoso demo"
+  },
+  "plugins": [
+    {
+      "name": "contoso-security",
+      "version": "3.0.0",
+      "description": "Apply Contoso member privacy when drafting or reviewing pickup messages.",
+      "source": "./plugins/contoso-security"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+name: Contoso pickup privacy
+description: Evaluate captured data using the policy shipped with this action.
+inputs:
+  output:
+    description: Path to the captured pickup response
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PICKUP_OUTPUT: ${{ inputs.output }}
+      run: python3 -EsB "$GITHUB_ACTION_PATH/check.py" -- "$PICKUP_OUTPUT"

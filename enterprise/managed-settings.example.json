@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "contoso-standards": {
+      "source": {
+        "source": "github",
+        "repo": "ShawnMcGough/organization-skill-demo"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "contoso-security@contoso-standards": true
+  }
+}

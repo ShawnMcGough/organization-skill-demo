@@ -1,0 +1,39 @@
+name: Require Contoso pickup privacy
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read only pickup.py at the proposed merge revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/pickup.py?ref=$GITHUB_SHA" > "$RUNNER_TEMP/pickup.py"
+
+      - name: Capture the sample without host mounts, credentials or network
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! timeout 60s docker run --rm -i --network none --read-only \
+            --user 65534:65534 --cap-drop ALL --security-opt no-new-privileges \
+            --pids-limit 16 --memory 96m --cpus 1 --log-driver none \
+            python:3.12-alpine@sha256:8c37df459620ab644e3142a181e01740087b8ad1b0fe52b82529949098fb8e10 \
+            python -ISB - < "$RUNNER_TEMP/pickup.py" 2>/dev/null \
+            | head -c 65537 > "$RUNNER_TEMP/response"; then
+            echo "::error::Unable to capture the proposed pickup response."
+            exit 2
+          fi
+
+      - name: Enforce the policy from the central workflow revision
+        uses: $/enterprise
+        with:
+          output: ${{ runner.temp }}/response

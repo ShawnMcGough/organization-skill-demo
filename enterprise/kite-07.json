@@ -1,0 +1,9 @@
+{
+  "rule": "KITE-07",
+  "version": "3.0.0",
+  "targets": ["store.display"],
+  "memberDigits": 8,
+  "showLast": 4,
+  "maker": "Keep member IDs as text. Derive one masked label from the input, preserving leading zeros. Reuse it wherever the member is identified. Keep the requested field names and unrelated content.",
+  "reviewer": "Inspect the actual output, not the input fixture. If a covered value breaks this standard, cite the rule ID, file, line and affected field. Explain the privacy impact and suggest a correction without repeating the full ID."
+}
