@@ -6,6 +6,9 @@ This is the separate two-repository example. It uses `skills/` and `sync.py`
 to maintain project files. The enterprise rehearsal does not use these
 files or change these repositories. Do not run `sync.py --publish` for it.
 
+Both demos use the same Skill name. To preview this earlier source specifically:
+`gh skill preview ShawnMcGough/organization-skill-demo skills/security-coding-standards/SKILL.md`
+
 **[Security-coding-standards](skills/security-coding-standards/SKILL.md)** | [Contoso Store](https://github.com/ShawnMcGough/organization-skill-demo-store) | [Contoso API](https://github.com/ShawnMcGough/organization-skill-demo-api)
 
 ## The screen hides the number. The API still sends it.
